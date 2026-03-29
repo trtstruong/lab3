@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cửa Hàng Giày Bóng Rổ</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===================================
+       CSS Variables
+    =================================== */
+    :root {
+      --color-primary:        #ff6b00;
+      --color-primary-hover:  #e05a00;
+      --color-text-dark:      #1a1a1a;
+      --color-text-muted:     #888888;
+      --color-bg-page:        #f0f0f0;
+      --color-bg-header:      #ffffff;
+      --color-bg-card:        #ffffff;
+      --color-border:         #e0e0e0;
+      --color-search-bg:      #ffffff;
+      --color-search-border:  #cccccc;
+
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'Inter', sans-serif;
+
+      --radius-card:   12px;
+      --radius-btn:    8px;
+      --radius-search: 30px;
+
+      --shadow-card:       0 2px 12px rgba(0,0,0,.08);
+      --shadow-card-hover: 0 8px 28px rgba(0,0,0,.14);
+
+      --transition: 0.25s ease;
+    }
+
+    /* ===================================
+       Reset & Base
+    =================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg-page);
+      color: var(--color-text-dark);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===================================
+       Header
+    =================================== */
+    .header {
+      background-color: var(--color-bg-header);
+      padding: 28px 40px 22px;
+      text-align: center;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .header__title {
+      font-family: var(--font-display);
+      font-size: 52px;
+      letter-spacing: 3px;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .header__subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text-dark);
+      letter-spacing: 0.6px;
+    }
+
+    /* ===================================
+       Search Bar
+    =================================== */
+    .search-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 32px 40px 16px;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--color-search-bg);
+      border: 1.5px solid var(--color-search-border);
+      border-radius: var(--radius-search);
+      padding: 11px 22px;
+      width: 100%;
+      max-width: 480px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-bar:focus-within {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(255,107,0,.12);
+    }
+
+    .search-bar svg {
+      flex-shrink: 0;
+      color: var(--color-text-muted);
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--color-text-dark);
+      width: 100%;
+      background: transparent;
+    }
+
+    .search-bar input::placeholder {
+      color: var(--color-text-muted);
+    }
+
+    /* ===================================
+       Product Grid
+    =================================== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding: 16px 40px 56px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* ===================================
+       Product Card
+    =================================== */
+    .product-card {
+      background-color: var(--color-bg-card);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .product-card__image-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+
+    .product-card__image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-card__image {
+      transform: scale(1.06);
+    }
+
+    .product-card__body {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .product-card__brand {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .product-card__name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-text-dark);
+      line-height: 1.3;
+    }
+
+    .product-card__price {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-top: 4px;
+    }
+
+    /* ===================================
+       Button
+    =================================== */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 13px 20px;
+      margin-top: 14px;
+      border: none;
+      border-radius: var(--radius-btn);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color var(--transition), transform 0.15s ease;
+    }
+
+    .btn--primary {
+      background-color: var(--color-primary);
+      color: #ffffff;
+    }
+
+    .btn--primary:hover {
+      background-color: var(--color-primary-hover);
+    }
+
+    .btn--primary:active {
+      transform: scale(0.98);
+    }
+
+    /* ===================================
+       Responsive
+    =================================== */
+    @media (max-width: 900px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header { padding: 20px 20px 16px; }
+      .header__title { font-size: 36px; }
+      .search-wrapper { padding: 20px 20px 12px; }
+      .product-grid {
+        grid-template-columns: 1fr;
+        padding: 16px 20px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <h1 class="header__title">Cửa Hàng Giày Bóng Rổ</h1>
+    <p class="header__subtitle">Chính hãng – Chất lượng</p>
+  </header>
+
+  <!-- ===== SEARCH ===== -->
+  <div class="search-wrapper">
+    <div class="search-bar">
+      <!-- Search icon (inline SVG) -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" placeholder="Tìm kiếm sản phẩm..." />
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT GRID ===== -->
+  <main class="product-grid">
+
+    <!-- Card 1: Nike Air Max Pro Elite -->
+    <article class="product-card">
+      <div class="product-card__image-wrap">
+        <img
+          class="product-card__image"
+          src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop"
+          alt="Nike Air Max Pro Elite"
+        />
+      </div>
+      <div class="product-card__body">
+        <span class="product-card__brand">Nike</span>
+        <h2 class="product-card__name">Air Max Pro Elite</h2>
+        <p class="product-card__price">3.499.000đ</p>
+        <button class="btn btn--primary">Xem Chi Tiết</button>
+      </div>
+    </article>
+
+    <!-- Card 2: Nike LeBron XX Premium -->
+    <article class="product-card">
+      <div class="product-card__image-wrap">
+        <img
+          class="product-card__image"
+          src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=600&auto=format&fit=crop"
+          alt="Nike LeBron XX Premium"
+        />
+      </div>
+      <div class="product-card__body">
+        <span class="product-card__brand">Nike</span>
+        <h2 class="product-card__name">LeBron XX Premium</h2>
+        <p class="product-card__price">4.599.000đ</p>
+        <button class="btn btn--primary">Xem Chi Tiết</button>
+      </div>
+    </article>
+
+    <!-- Card 3: Adidas Dame 8 EXTPLY -->
+    <article class="product-card">
+      <div class="product-card__image-wrap">
+        <img
+          class="product-card__image"
+          src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&auto=format&fit=crop"
+          alt="Adidas Dame 8 EXTPLY"
+        />
+      </div>
+      <div class="product-card__body">
+        <span class="product-card__brand">Adidas</span>
+        <h2 class="product-card__name">Dame 8 EXTPLY</h2>
+        <p class="product-card__price">3.299.000đ</p>
+        <button class="btn btn--primary">Xem Chi Tiết</button>
+      </div>
+    </article>
+
+  </main>
+
+</body>
+</html>
